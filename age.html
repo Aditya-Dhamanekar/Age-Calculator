@@ -1,0 +1,97 @@
+<html>
+	<head>
+		<title>Age Calculator</title>
+		<style>
+			*{
+				font-weight:800;
+				font-family:Arial;
+			}
+
+			.container{
+				border:solid yellow;
+				height:25%; 
+				width:20%;
+				margin:auto;
+				padding:1rem;
+				border-radius:10px;
+				animation: borderColor 2s infinite alternate;
+			}
+			
+			@keyframes borderColor {
+				from {
+					border-color: black;
+				}
+				to {
+					border-color: yellow;
+				}
+			}
+			
+			button{
+				width:95%;
+				height:25%;
+				color:yellow;
+				border-radius:10px;
+				background:black;
+				transition:background 0.3s, color 0.3s;
+			}
+			
+			button:hover{
+				background-color:blue;
+				color:white;
+			}
+			
+			input{
+				width:95%;
+			}
+			
+			h1
+			{
+				text-align:center;
+			}
+			
+			#result{
+				text-align:center;
+			}
+
+		</style>
+	</head>
+	
+	<body bgcolor="lightgreen">
+		<h1>Age Calculator</h1>
+		<div class="container">
+		</br>
+			<label>Enter your Date of Birth:</label>
+			</br></br>
+			<input type="date" name="dob" id="db">
+			</br>
+			</br>
+			<button id="res" onclick="cal()">Calculate</button>
+		</div>
+		<br>
+		<div id="result"></div>
+		<script>
+			function cal(){
+				const db=document.querySelector("#db").value;
+				const dob=new Date(db);
+				
+				const today=new Date();
+				
+				let yrs=today.getFullYear()-dob.getFullYear();
+				let mon=today.getMonth()-dob.getMonth();
+				
+				if(today.getDate()<dob.getDate())
+				{
+					yrs--;
+				}
+				
+				if(mon<0){
+					yrs--;
+					mon+=12;
+				}
+				
+				document.querySelector("#result").innerText="You are "+ yrs + " years "+ mon+ " months old.";
+				
+			}
+		</script>
+	</body>
+</html>
